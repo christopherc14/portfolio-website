@@ -13,6 +13,23 @@ const PROJECT_DEMOS = {
   'ai-search': null,
   'math-tutor': null,
 };
+
+// Keep the section navigation oriented as visitors move through the page.
+if ('IntersectionObserver' in window) {
+  const navigationLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+  const sectionObserver = new IntersectionObserver((entries) => {
+    const current = entries.find(entry => entry.isIntersecting);
+    if (!current) return;
+    navigationLinks.forEach(link => {
+      if (link.hash === `#${current.target.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+  navigationLinks.forEach(link => {
+    const section = document.querySelector(link.hash);
+    if (section) sectionObserver.observe(section);
+  });
+}
 document.querySelectorAll('[data-demo]').forEach((button) => {
   const demoUrl = PROJECT_DEMOS[button.dataset.demo];
   if (!demoUrl) return;

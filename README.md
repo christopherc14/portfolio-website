@@ -32,7 +32,7 @@ Until a URL is provided, each project displays a disabled coming-soon button. A 
 
 ## Nimbus guided preview
 
-Open `http://localhost:4173/#nimbus-preview` after starting the preview server. Select a sample brief (e-commerce migration, event analytics, or cross-cloud application), switch between AWS, Azure, and Google Cloud, and explore Architecture, Service mapping, and Agent workflow. Tabs support Left/Right arrows and Home/End keys.
+Open `http://localhost:4173/#nimbus-preview` after starting the preview server. The preview is hidden on initial load. Click **Explore preview** on the Nimbus card to open it; use **Close**, the toggle button, or Escape to hide it again. Closing restores focus to the launch button. Select a sample brief (e-commerce migration, event analytics, or cross-cloud application), switch between AWS, Azure, and Google Cloud, and explore Architecture, Service mapping, and Agent workflow. Tabs support Left/Right arrows and Home/End keys.
 
 The examples are curated portfolio content, not generated responses or a connection to the Nimbus backend. No Nimbus application source, private repository links, credentials, or data are included. The indexed-story count (3,233) and four specialist roles follow the Nimbus README reviewed on 24 October 2026. Service mappings are illustrative capability alternatives rather than exact service equivalents.
 

@@ -10,8 +10,16 @@
 .nimbus-metrics div{display:flex;align-items:center;gap:10px}
 .nimbus-metrics strong{font:26px 'Manrope',sans-serif;color:#d4b7ff;letter-spacing:-1px}
 .nimbus-metrics span{font-size:10px;color:var(--muted);max-width:95px;line-height:1.5}
-.nimbus-launch{margin-left:auto;white-space:nowrap}
-.nimbus-launch:hover{color:var(--accent)}
+.nimbus-launch{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:18px;padding:12px 17px;border:1px solid #b8a0f6;border-radius:6px;background:#b8a0f6;color:#1b1225;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s,box-shadow .2s}
+.nimbus-launch:hover{background:#cfbaff;box-shadow:0 4px 22px #b8a0f61c}
+.nimbus-preview[hidden]{display:none}
+.nimbus-preview:focus{outline:none}
+.nimbus-preview{scroll-margin-top:108px!important}
+.nimbus-window-actions{display:flex;align-items:center;gap:14px}
+.nimbus-window-actions>span{font-size:8px;letter-spacing:1px}
+.nimbus-close{border:1px solid #4b3e59;border-radius:4px;background:transparent;color:#c8b7df;font:11px 'DM Sans',sans-serif;padding:5px 10px;cursor:pointer}
+.nimbus-close:hover{background:#30243f;color:#fff}
+@media(max-width:700px){.nimbus-window-actions>span{display:none}.nimbus-launch{justify-content:center;min-height:44px}}
 .nimbus-preview{margin:0 24px 24px;border:1px solid #3d344a;border-radius:8px;overflow:hidden;background:#101116;scroll-margin-top:24px}
 .nimbus-windowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #302b3b;background:#1b1723;font:10px monospace;color:#aca1bd}
 .nimbus-windowbar strong{color:#e6d6fc;font-weight:500;letter-spacing:1px}

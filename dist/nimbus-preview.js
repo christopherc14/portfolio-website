@@ -2,6 +2,27 @@
 (() => {
   const root = document.querySelector('#nimbus-preview');
   if (!root) return;
+  const launch = document.querySelector('#nimbus-launch');
+  const close = root.querySelector('[data-close-preview]');
+  let initialized = false;
+  function setPreviewOpen(open) {
+    root.hidden = !open;
+    launch.setAttribute('aria-expanded', String(open));
+    launch.innerHTML = open ? 'Hide preview <span aria-hidden="true">↑</span>' : 'Explore preview <span aria-hidden="true">↗</span>';
+    if (open) {
+      if (!initialized) { render(); initialized = true; }
+      root.focus({ preventScroll: true });
+      root.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    } else {
+      launch.focus({ preventScroll: true });
+      launch.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  }
+  launch.addEventListener('click', () => setPreviewOpen(root.hidden));
+  close.addEventListener('click', () => setPreviewOpen(false));
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); setPreviewOpen(false); }
+  });
   const providers = {
     aws: { name: 'AWS', compute: 'Amazon ECS', gateway: 'Application Load Balancer', database: 'Amazon RDS', storage: 'Amazon S3', queue: 'Amazon SQS', warehouse: 'Amazon Redshift' },
     azure: { name: 'Azure', compute: 'Azure Container Apps', gateway: 'Azure Application Gateway', database: 'Azure Database for PostgreSQL', storage: 'Azure Blob Storage', queue: 'Azure Service Bus', warehouse: 'Azure Synapse Analytics' },
@@ -103,5 +124,4 @@
       if (next) { event.preventDefault(); selectTab(next); next.focus(); }
     });
   });
-  render();
 })();
