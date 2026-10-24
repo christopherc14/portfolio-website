@@ -40,4 +40,4 @@ The guided preview is included in the published portfolio under Projects. When a
 
 ## Design
 
-The portfolio uses a light paper background, dark text, green links, system typography, and project write-ups with implementation notes. Decorative network art, illustrative project charts, and marketing headlines were removed. No build step is needed.
+The portfolio uses a dark background, restrained lavender accents, an illustrative agent network, and project cards with direct implementation notes. The visual is conceptual and shows no live status or performance data. Nimbus stays hidden until its preview button is clicked. No build step is needed.
