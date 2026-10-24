@@ -15,7 +15,7 @@ Run `python3 -m http.server 4173 --directory dist` in this directory, then open 
 - `dist/nimbus-preview.js`: curated interactive Nimbus walkthrough
 - `dist/nimbus-preview.css`: Nimbus showcase styles
 
-No build step, API keys, backend, subscriptions, or paid assets are required. The site serves Space Grotesk locally for display type and uses system fonts for body text. Its font license is included in `dist/fonts/OFL.txt`. There are no external page-resource dependencies. Nimbus examples are illustrative and do not represent live AI output or measured performance.
+No build step, API keys, backend, subscriptions, or paid assets are required. The site serves Manrope locally for the name and Space Grotesk for supporting display text, with system body fonts. Font licenses are included in `dist/fonts/Manrope-OFL.txt` and `dist/fonts/OFL.txt`. There are no external page-resource dependencies. Nimbus examples are illustrative and do not represent live AI output or measured performance.
 
 The supplied resume is not published. Grades, phone number, and certification verification codes are omitted. LinkedIn and GitHub profile links are included as supplied. Project repository URLs are not invented.
 
@@ -41,4 +41,4 @@ The guided preview is included in the published portfolio under Projects. When a
 
 ## Design
 
-The portfolio uses a dark background, restrained lavender accents, an illustrative agent network, and project cards with direct implementation notes. The visual is conceptual and shows no live status or performance data. Nimbus stays hidden until its preview button is clicked. No build step is needed.
+The portfolio uses a dark background, restrained lavender accents, a custom neural-processor illustration, and project cards with direct implementation notes. The visual is conceptual and shows no live status or performance data. The image is stored at `dist/assets/neural-processor.png`; its ImageGen prompt is recorded in `design/hero-artwork.md`. Nimbus stays hidden until its preview button is clicked. No build step is needed.

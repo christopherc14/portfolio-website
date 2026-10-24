@@ -1,4 +1,5 @@
 @font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-semibold.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
 :root{--display:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--cyan:#a1b8ee}
 body{background-image:radial-gradient(ellipse at 70% 5%,#49306022,transparent 36%),radial-gradient(ellipse at 5% 40%,#25354e15,transparent 30%)}
 .site-header{height:94px}
@@ -84,3 +85,29 @@ h2,h3,.contact h2,.nimbus-result-heading h4{font-family:var(--display);font-weig
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px}.name-line{font-size:57px;letter-spacing:-3.5px}.hero-role{font-size:25px}.visual-caption{font-size:8px;padding:12px}.graph-type{font-size:6px}.provider-row{gap:5px}.provider-row span{padding:6px 7px;font-size:8px}.card-art{padding:20px}.project-grid .project-body{padding:24px}.project-grid .implementation{min-height:120px}}
 @media(max-width:700px){.site-header{height:auto}.hero{display:flex;gap:0;padding-top:42px;padding-bottom:100px}.hero-copy>.eyebrow{font-size:7px;letter-spacing:1px}.name-line{font-size:clamp(40px,10.6vw,64px);letter-spacing:-2.9px}.name-prefix{letter-spacing:-2px}.hero-role{font-size:clamp(19px,5vw,28px);letter-spacing:-.7px;margin-top:12px}.intro{font-size:14px}.hero-specialties{font-size:8px;margin-top:18px}.agent-visual{margin:40px 3px 25px;max-width:370px;transform:rotate(1deg)}.visual-caption{font-size:8px;padding:12px}.graph-type{font-size:6px}.graph-legend{font-size:7px;gap:20px;padding:12px}.section-heading h2{font-size:29px}.nimbus-featured .project-heading h3{font-size:31px}.build-note{padding:18px}.project-grid{gap:21px}.project-grid .project{padding:0}.project-grid .project-body{padding:24px}.project-grid .project-heading{min-height:0}.project-grid .project-description,.project-grid .implementation{min-height:0}.project-grid .project-heading h3{font-size:23px}.card-art{min-height:195px;padding:21px}.provider-row{justify-content:center;gap:6px}.provider-row span{font-size:8px;padding:7px}.blueprint-label{font-size:7px;letter-spacing:.4px}.blueprint-output{font-size:9px;gap:9px}.job{grid-template-columns:1fr}.job:before{display:none}.contact h2{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.mesh-nodes .signal-node{animation:none}.agent-visual{transform:none}}
+/* Hero art and a calmer, unified name treatment. */
+.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:42px;min-height:655px;padding-top:54px;padding-bottom:100px}
+.hero-copy{position:relative;z-index:2}
+h1{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:600;letter-spacing:-2.8px;line-height:1.16}
+.name-line{font:600 clamp(43px,5.25vw,70px)/1.16 'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:-3px;white-space:nowrap;color:#f1eff6}
+.name-period{color:#bca2e6;margin-left:1px}
+.hero-role{font:500 clamp(21px,2.1vw,28px)/1.5 'Space Grotesk',sans-serif;letter-spacing:-.7px;color:#b8a5d1;margin-top:15px}
+.hero-copy>.eyebrow{color:#a396b7;font-size:9px;letter-spacing:1.5px}
+.hero .intro{font-size:15px;line-height:1.9;color:#b4aabd;max-width:525px;margin-top:25px}
+.hero-specialties{gap:10px;margin-top:23px}
+.hero-specialties span{display:inline-flex;align-items:center;gap:8px;font:10px/1.4 var(--mono);color:#c7b9d9;border:1px solid #413449;background:#19141f;padding:9px 11px;border-radius:5px}
+.hero-specialties span:before{content:none}
+.hero-specialties svg{width:18px;height:18px;color:#bca4d9;flex:none}
+.hero-actions{margin-top:30px}
+.hero-artwork{position:relative;width:100%;max-width:540px;justify-self:center;margin:0;isolation:auto}
+.hero-artwork:before{content:'';position:absolute;inset:8% 2%;border-radius:50%;background:radial-gradient(ellipse,#63508b28,transparent 68%);filter:blur(22px);z-index:-1}
+.hero-artwork>img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at 50% 47%,#000 50%,#000b 67%,transparent 83%);-webkit-mask-image:radial-gradient(ellipse at 50% 47%,#000 50%,#000b 67%,transparent 83%)}
+.artwork-label{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 13px;background:#18131eea;border:1px solid #51405e;border-radius:7px;box-shadow:0 9px 35px #0003;backdrop-filter:blur(10px)}
+.artwork-label svg{height:27px;width:27px;color:#c0a8e7;flex:none}
+.artwork-label span{display:block;font:7px var(--mono);letter-spacing:1.1px;color:#947fa7}
+.artwork-label strong{display:block;font:500 10px/1.5 'Space Grotesk',sans-serif;color:#d7c8e8;margin-top:4px}
+.artwork-label-top{top:11%;right:0}
+.artwork-label-bottom{bottom:16%;left:0}
+.hero-artwork figcaption{text-align:center;font:7px var(--mono);letter-spacing:1px;color:#79688b;margin-top:-8px}
+@media(max-width:1000px){.hero{gap:25px}.name-line{font-size:55px;letter-spacing:-2.5px}.hero-role{font-size:23px}.hero-artwork{max-width:450px}.artwork-label{padding:9px}.artwork-label-top{right:-5px;top:7%}.artwork-label strong{font-size:9px}.artwork-label svg{width:23px;height:23px}.hero-specialties{gap:6px}.hero-specialties span{font-size:9px;padding:8px}.hero-specialties svg{height:16px;width:16px}}
+@media(max-width:700px){.hero{display:flex;gap:0;padding:43px 0 100px}.name-line{font-size:clamp(35px,9.8vw,62px);letter-spacing:-2px}.hero-role{font-size:clamp(20px,5.3vw,28px);letter-spacing:-.7px;margin-top:13px}.hero .intro{font-size:14px;margin-top:21px}.hero-specialties{gap:7px}.hero-specialties span{font-size:8px;padding:8px 9px;gap:7px}.hero-specialties svg{height:16px;width:16px}.hero-artwork{max-width:390px;align-self:center;margin:25px 0 15px;width:100%}.artwork-label-top{top:11%;right:0}.artwork-label-bottom{left:0;bottom:17%}.artwork-label{padding:9px 10px;border-radius:5px}.artwork-label span{font-size:6px;letter-spacing:.8px}.artwork-label strong{font-size:9px}.hero-artwork figcaption{font-size:6px;margin-top:-2px}}
