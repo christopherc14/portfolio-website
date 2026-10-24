@@ -9,12 +9,13 @@ Run `python3 -m http.server 4173 --directory dist` in this directory, then open 
 ## Edit
 
 - `dist/index.html`: portfolio content and metadata
-- `dist/style.css`: styles and responsive layout
+- `dist/style.css`: base styles and responsive layout
+- `dist/lab-theme.css`: display typography, graph treatment, and project visuals
 - `dist/script.js`: copy-email interaction, section navigation, and optional live demo links
 - `dist/nimbus-preview.js`: curated interactive Nimbus walkthrough
 - `dist/nimbus-preview.css`: Nimbus showcase styles
 
-No build step, API keys, backend, subscriptions, or paid assets are required. The site uses system fonts and has no external page-resource dependencies. Nimbus examples are illustrative and do not represent live AI output or measured performance.
+No build step, API keys, backend, subscriptions, or paid assets are required. The site serves Space Grotesk locally for display type and uses system fonts for body text. Its font license is included in `dist/fonts/OFL.txt`. There are no external page-resource dependencies. Nimbus examples are illustrative and do not represent live AI output or measured performance.
 
 The supplied resume is not published. Grades, phone number, and certification verification codes are omitted. LinkedIn and GitHub profile links are included as supplied. Project repository URLs are not invented.
 
