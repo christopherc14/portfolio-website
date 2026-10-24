@@ -1,4 +1,4 @@
-# C Christopher — Portfolio
+# Christopher — Portfolio
 
 A responsive static portfolio for agentic AI, machine learning and cloud engineering.
 
