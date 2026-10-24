@@ -10,11 +10,11 @@ Run `python3 -m http.server 4173 --directory dist` in this directory, then open 
 
 - `dist/index.html`: portfolio content and metadata
 - `dist/style.css`: styles and responsive layout
-- `dist/script.js`: decorative network, copy-email interaction, and live demo links
+- `dist/script.js`: copy-email interaction, section navigation, and optional live demo links
 - `dist/nimbus-preview.js`: curated interactive Nimbus walkthrough
 - `dist/nimbus-preview.css`: Nimbus showcase styles
 
-No build step, API keys, backend, subscriptions, or paid assets are required. Google Fonts is the only external page resource; system font fallbacks are included. Project diagrams and Nimbus examples are illustrative and do not represent live AI output or measured performance.
+No build step, API keys, backend, subscriptions, or paid assets are required. The site uses system fonts and has no external page-resource dependencies. Nimbus examples are illustrative and do not represent live AI output or measured performance.
 
 The supplied resume is not published. Grades, phone number, and certification verification codes are omitted. LinkedIn and GitHub profile links are included as supplied. Project repository URLs are not invented.
 
@@ -28,12 +28,16 @@ In `dist/script.js`, set the matching `PROJECT_DEMOS` entry to its live HTTPS UR
 - `ai-search`: Define the Share of AI Search
 - `math-tutor`: AI Math Tutor Agent
 
-Until a URL is provided, each project displays a disabled coming-soon button. A valid HTTPS URL automatically turns the button into a “View live demo” link that opens in a new tab. Nimbus also has an interactive guided preview, available independently of a live application URL.
+Live application links are omitted until a URL is provided. A valid HTTPS URL adds an “Open live app” link that opens in a new tab. Nimbus also has an interactive guided preview, available independently of a live application URL.
 
 ## Nimbus guided preview
 
-Open `http://localhost:4173/#nimbus-preview` after starting the preview server. The preview is hidden on initial load. Click **Explore preview** on the Nimbus card to open it; use **Close**, the toggle button, or Escape to hide it again. Closing restores focus to the launch button. Select a sample brief (e-commerce migration, event analytics, or cross-cloud application), switch between AWS, Azure, and Google Cloud, and explore Architecture, Service mapping, and Agent workflow. Tabs support Left/Right arrows and Home/End keys.
+Open `http://localhost:4173/#nimbus-preview` after starting the preview server. The preview is hidden on initial load. Click **Explore preview** on the Nimbus project to open it; use **Close**, the toggle button, or Escape to hide it again. Closing restores focus to the launch button. Select a sample brief (e-commerce migration, event analytics, or cross-cloud application), switch between AWS, Azure, and Google Cloud, and explore Architecture, Service mapping, and Agent workflow. Tabs support Left/Right arrows and Home/End keys.
 
 The examples are curated portfolio content, not generated responses or a connection to the Nimbus backend. No Nimbus application source, private repository links, credentials, or data are included. The indexed-story count (3,233) and four specialist roles follow the Nimbus README reviewed on 24 October 2026. Service mappings are illustrative capability alternatives rather than exact service equivalents.
 
 The guided preview is included in the published portfolio under Projects. When a public Nimbus application demo is ready, set `PROJECT_DEMOS.nimbus` in `dist/script.js` to its HTTPS URL. The guided preview stays available alongside it.
+
+## Design
+
+The portfolio uses a light paper background, dark text, green links, system typography, and project write-ups with implementation notes. Decorative network art, illustrative project charts, and marketing headlines were removed. No build step is needed.
