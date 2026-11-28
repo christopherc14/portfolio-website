@@ -1,44 +1,53 @@
-# Christopher — Portfolio
+# christopher-c.me
 
-A responsive static portfolio for agentic AI, machine learning and cloud engineering.
+Personal site of Christopher C, AI engineer in Bengaluru. Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.
 
-## Preview
+## Run locally
 
-Run `python3 -m http.server 4173 --directory dist` in this directory, then open http://localhost:4173.
+```sh
+python -m http.server 4173 --directory dist
+```
 
-## Edit
+Then open http://localhost:4173.
 
-- `dist/index.html`: portfolio content and metadata
-- `dist/style.css`: base styles and responsive layout
-- `dist/lab-theme.css`: display typography, graph treatment, and project visuals
-- `dist/script.js`: copy-email interaction, section navigation, and optional live demo links
-- `dist/nimbus-preview.js`: curated interactive Nimbus walkthrough
-- `dist/nimbus-preview.css`: Nimbus showcase styles
+## Files
 
-No build step, API keys, backend, subscriptions, or paid assets are required. The site serves Manrope locally for the name and Space Grotesk for supporting display text, with system body fonts. Font licenses are included in `dist/fonts/Manrope-OFL.txt` and `dist/fonts/OFL.txt`. There are no external page-resource dependencies. Nimbus examples are illustrative and do not represent live AI output or measured performance.
+| Path | What it is |
+| --- | --- |
+| `dist/index.html` | All page content and metadata |
+| `dist/css/site.css` | Design tokens (light + dark), layout, components |
+| `dist/js/trace.js` | Hero trace viewer. Three hand-written example runs live in `RUNS` |
+| `dist/js/main.js` | Theme toggle, Bengaluru clock, copy email, nav state, reveals. `PROJECT_DEMOS` holds live demo URLs |
+| `dist/js/nimbus.js` | Nimbus guided preview (curated examples, no backend calls) |
+| `dist/fonts/` | Geist and Geist Mono, self-hosted (SIL OFL 1.1, see `OFL.txt`) |
+| `dist/og.png` | 1200×630 social share image |
+| `dist/CNAME` | Custom domain: christopher-c.me |
 
-The supplied resume is not published. Grades, phone number, and certification verification codes are omitted. LinkedIn and GitHub profile links are included as supplied. Project repository URLs are not invented.
+## Editing
 
-The `dist` directory can also be hosted on GitHub Pages or another static host. Site identity is retained in `.openai/hosting.json`.
+- **Add a live demo link**: set the matching key in `PROJECT_DEMOS` in `dist/js/main.js` to an `https://` URL. An "Open live app" button appears on that project.
+- **Change a trace run**: edit `RUNS` in `dist/js/trace.js`. Each span has a kind (`agent`, `model`, `mcp`, `tool`, `retrieval`), depth `d`, start `s` and duration `t` in seconds, plus `in` and `out` text for the inspector.
+- **Colours**: tokens sit at the top of `dist/css/site.css`, once for light and twice for dark (system preference and manual toggle).
+- After changing CSS or JS, bump the `?v=` query on its tag in `index.html` so browsers drop the cached copy.
 
-## Project demos
+The trace runs and Nimbus examples are illustrative. They show how the systems work and are not live model output.
 
-In `dist/script.js`, set the matching `PROJECT_DEMOS` entry to its live HTTPS URL:
+## Deploy
 
-- `nimbus`: Nimbus AI
-- `ai-search`: Define the Share of AI Search
-- `math-tutor`: AI Math Tutor Agent
+Every push to `main` publishes `dist/` to GitHub Pages through `.github/workflows/pages.yml`.
 
-Live application links are omitted until a URL is provided. A valid HTTPS URL adds an “Open live app” link that opens in a new tab. Nimbus also has an interactive guided preview, available independently of a live application URL.
+One-time setup:
 
-## Nimbus guided preview
+1. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Same page, **Custom domain**: `christopher-c.me`, then tick **Enforce HTTPS** once the certificate is issued.
+3. DNS at the registrar (GoDaddy):
 
-Open `http://localhost:4173/#nimbus-preview` after starting the preview server. The preview is hidden on initial load. Click **Explore preview** on the Nimbus project to open it; use **Close**, the toggle button, or Escape to hide it again. Closing restores focus to the launch button. Select a sample brief (e-commerce migration, event analytics, or cross-cloud application), switch between AWS, Azure, and Google Cloud, and explore Architecture, Service mapping, and Agent workflow. Tabs support Left/Right arrows and Home/End keys.
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | @ | 185.199.108.153 |
+   | A | @ | 185.199.109.153 |
+   | A | @ | 185.199.110.153 |
+   | A | @ | 185.199.111.153 |
+   | CNAME | www | christopherc14.github.io |
 
-The examples are curated portfolio content, not generated responses or a connection to the Nimbus backend. No Nimbus application source, private repository links, credentials, or data are included. The indexed-story count (3,233) and four specialist roles follow the Nimbus README reviewed on 24 October 2026. Service mappings are illustrative capability alternatives rather than exact service equivalents.
-
-The guided preview is included in the published portfolio under Projects. When a public Nimbus application demo is ready, set `PROJECT_DEMOS.nimbus` in `dist/script.js` to its HTTPS URL. The guided preview stays available alongside it.
-
-## Design
-
-The portfolio uses a dark background, restrained lavender accents, a custom neural-processor illustration, and project cards with direct implementation notes. The visual is conceptual and shows no live status or performance data. The image is stored at `dist/assets/neural-processor.png`; its ImageGen prompt is recorded in `design/hero-artwork.md`. Nimbus stays hidden until its preview button is clicked. No build step is needed.
+   Delete GoDaddy's default `@` A record ("Parked") first.
