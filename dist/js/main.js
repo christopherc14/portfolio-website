@@ -27,15 +27,65 @@ const PROJECT_DEMOS = {
     reveals.forEach(n => n.classList.add('in'));
   }
 
-  // Walk through the four agent steps while they are on screen.
-  const steps = [...document.querySelectorAll('.steps li')];
-  if (steps.length && !reduce && 'IntersectionObserver' in window) {
-    let i = 0, timer = 0;
-    const show = () => { steps.forEach((s, j) => s.classList.toggle('on', j === i)); i = (i + 1) % steps.length; };
+  // Hero agent window: play the run step by step, loop while it's on screen.
+  const agent = document.getElementById('agent');
+  if (agent && !reduce && 'IntersectionObserver' in window) {
+    const steps = [...agent.querySelectorAll('.agent-steps li')];
+    const reply = agent.querySelector('.msg.bot');
+    let timers = [], visible = false, running = false;
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const reset = () => { timers.forEach(clearTimeout); timers = []; steps.forEach(s => s.classList.remove('show', 'done')); reply.classList.remove('show'); };
+    const run = () => {
+      reset(); running = true;
+      let t = 500;
+      steps.forEach(s => { at(t, () => s.classList.add('show')); t += 900; at(t, () => s.classList.add('done')); t += 150; });
+      at(t + 200, () => reply.classList.add('show'));
+      at(t + 6000, () => { running = false; if (visible) run(); });
+    };
+    agent.classList.add('play');
     new IntersectionObserver(([e]) => {
-      clearInterval(timer);
-      if (e.isIntersecting) { show(); timer = setInterval(show, 1600); }
-    }, { threshold: 0.4 }).observe(document.getElementById('loop'));
+      visible = e.isIntersecting;
+      if (visible && !running) run();
+    }, { threshold: 0.3 }).observe(agent);
+  }
+
+  // Count the highlight numbers up once.
+  const nums = document.querySelectorAll('[data-count]');
+  if (nums.length && !reduce && 'IntersectionObserver' in window) {
+    const fmt = new Intl.NumberFormat('en-US');
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt.format(Math.round(end * eased));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    nums.forEach(n => io.observe(n));
+  }
+
+  // About statement lights up word by word as it scrolls through the screen.
+  const statement = document.getElementById('statement');
+  if (statement && !reduce) {
+    const words = statement.textContent.trim().split(/\s+/);
+    statement.setAttribute('aria-label', statement.textContent.trim());
+    statement.innerHTML = words.map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    const spans = [...statement.querySelectorAll('.w')];
+    let queued = false;
+    const light = () => {
+      queued = false;
+      const r = statement.getBoundingClientRect();
+      const start = innerHeight * 0.85, end = innerHeight * 0.35;
+      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height * 0.5)));
+      const n = Math.round(p * spans.length);
+      spans.forEach((s, i) => s.classList.toggle('lit', i < n));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(light); } }, { passive: true });
+    addEventListener('resize', light);
+    light();
   }
 
   // Copy email.

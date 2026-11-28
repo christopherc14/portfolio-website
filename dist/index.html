@@ -15,14 +15,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/css/site.css?v=3">
+<link rel="stylesheet" href="/css/site.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Christopher C","jobTitle":"AI Engineer","url":"https://christopher-c.me/","worksFor":{"@type":"Organization","name":"Bosch Global Software Technologies"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/christopherc14","https://www.linkedin.com/in/c-christopher-806b79236/"]}</script>
-<script src="/js/main.js?v=3" defer></script>
-<script src="/js/nimbus.js?v=3" defer></script>
+<script src="/js/main.js?v=4" defer></script>
+<script src="/js/nimbus.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,36 +43,47 @@
 
   <!-- Hero -->
   <section class="hero" id="top">
-    <p class="eyebrow">AI Engineer at Bosch &middot; Bengaluru</p>
-    <h1>I build AI agents<br>that do real work.</h1>
-    <p class="hero-sub">I&rsquo;m Christopher. I build coding agents and the MCP servers that connect them to tools, APIs and embedded telemetry.</p>
-    <div class="hero-ctas">
-      <a class="btn" href="#work">See my work</a>
-      <a class="more" href="#contact">Get in touch</a>
+    <div class="hero-text">
+      <p class="eyebrow">AI Engineer at Bosch &middot; Bengaluru</p>
+      <h1>I build AI agents<br>that do <span class="grad">real work.</span></h1>
+      <p class="hero-sub">I&rsquo;m Christopher. I build coding agents and the MCP servers that connect them to tools, APIs and embedded telemetry.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#work">See my work</a>
+        <a class="more" href="#contact">Get in touch</a>
+      </div>
     </div>
+
+    <figure class="agent" id="agent" aria-label="Example of a coding agent fixing a failing test">
+      <div class="agent-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Coding agent</span><span class="agent-tag">Example run</span></div>
+      <div class="agent-body">
+        <p class="msg user">Fix the failing test in the telemetry parser.</p>
+        <ol class="agent-steps">
+          <li><span class="tick" aria-hidden="true"></span><b>Planning the fix</b><em>3 steps</em></li>
+          <li><span class="tick" aria-hidden="true"></span><b>Searching the repository</b><em>found parser.py</em></li>
+          <li><span class="tick" aria-hidden="true"></span><b>Reading the data schema</b><em>a field moved by one byte</em></li>
+          <li><span class="tick" aria-hidden="true"></span><b>Patching parser.py</b><em>&minus;1 +3 lines</em></li>
+          <li><span class="tick" aria-hidden="true"></span><b>Running the tests</b><em>14 passed</em></li>
+        </ol>
+        <p class="msg bot">Fixed. The parser was reading an old byte position. It now reads positions from the schema, so this won&rsquo;t break again.</p>
+      </div>
+    </figure>
   </section>
 
-  <!-- How the agents work -->
-  <section class="loop-wrap" aria-labelledby="loop-title">
-    <div class="loop" id="loop">
-      <h2 id="loop-title">How my agents work.</h2>
-      <ol class="steps">
-        <li><span class="n">1</span><h3>Plan</h3><p>Break the task into clear steps before touching anything.</p></li>
-        <li><span class="n">2</span><h3>Use tools</h3><p>Search code, read files and query data through MCP servers.</p></li>
-        <li><span class="n">3</span><h3>Check</h3><p>Run the tests and verify the result instead of guessing.</p></li>
-        <li><span class="n">4</span><h3>Deliver</h3><p>Report what changed and why, so a person can review it.</p></li>
-      </ol>
-    </div>
+  <!-- Numbers -->
+  <section class="numbers" aria-label="Highlights">
+    <div><strong data-count="3233">3,233</strong><span>customer stories searchable in Nimbus</span></div>
+    <div><strong data-count="4">4</strong><span>specialist agents working together</span></div>
+    <div><strong data-count="4">4</strong><span>AI assistants compared side by side</span></div>
   </section>
 
   <!-- Work -->
   <section class="section" id="work" aria-labelledby="work-title">
-    <div class="head">
+    <div class="head reveal">
       <h2 id="work-title">Selected work.</h2>
       <p>Three projects, from search and retrieval to agents that check their own answers.</p>
     </div>
 
-    <article class="tile tile-wide reveal" aria-labelledby="nimbus-title">
+    <article class="tile tile-wide tile-dark reveal" aria-labelledby="nimbus-title">
       <div class="tile-main">
         <p class="kicker">Cloud migration &middot; RAG &middot; Multi-agent</p>
         <h3 id="nimbus-title">Nimbus AI</h3>
@@ -161,7 +172,7 @@
 
   <!-- Experience -->
   <section class="section" id="experience" aria-labelledby="exp-title">
-    <div class="head">
+    <div class="head reveal">
       <h2 id="exp-title">Experience.</h2>
     </div>
     <ol class="jobs reveal">
@@ -198,7 +209,7 @@
       <div class="head">
         <h2 id="about-title">About.</h2>
       </div>
-      <p class="statement reveal">Most of my work sits between the AI model and the software around it: search, APIs, tool calling, and the data pipelines that hold it all together.</p>
+      <p class="statement" id="statement">Most of my work sits between the AI model and the software around it: search, APIs, tool calling, and the data pipelines that hold it all together.</p>
       <div class="cards reveal">
         <div class="card">
           <h3>Skills</h3>
@@ -229,9 +240,17 @@
     </div>
   </section>
 
+  <!-- Tools band -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Python</span><span>MCP</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>OpenAI Agents SDK</span><span>RAG</span><span>TypeScript</span><span>Next.js</span><span>AWS</span><span>Docker</span><span>PySpark</span>
+      <span>Python</span><span>MCP</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>OpenAI Agents SDK</span><span>RAG</span><span>TypeScript</span><span>Next.js</span><span>AWS</span><span>Docker</span><span>PySpark</span>
+    </div>
+  </div>
+
   <!-- Contact -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Let&rsquo;s talk.</h2>
+    <h2 id="contact-title"><span class="grad">Let&rsquo;s talk.</span></h2>
     <p>Open to AI engineering roles, questions about a project, or a conversation about agents.</p>
     <a class="btn btn-lg" href="mailto:christopherc142003@gmail.com">christopherc142003@gmail.com</a>
     <div class="contact-links">
