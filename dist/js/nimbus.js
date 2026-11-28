@@ -8,7 +8,7 @@
   function setPreviewOpen(open) {
     root.hidden = !open;
     launch.setAttribute('aria-expanded', String(open));
-    launch.innerHTML = open ? 'Hide preview <span aria-hidden="true">&uarr;</span>' : 'Open interactive preview <span aria-hidden="true">&darr;</span>';
+    launch.textContent = open ? 'Hide the preview' : 'Try the preview';
     if (open) {
       if (!initialized) { render(); initialized = true; }
       root.focus({ preventScroll: true });

@@ -4,347 +4,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christopher C — AI Engineer</title>
-<meta name="description" content="Christopher C is an AI engineer in Bengaluru building coding agents and MCP servers at Bosch Global Software Technologies.">
+<meta name="description" content="Christopher C is an AI engineer in Bengaluru who builds coding agents and MCP servers at Bosch Global Software Technologies.">
 <link rel="canonical" href="https://christopher-c.me/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Christopher C">
 <meta property="og:title" content="Christopher C — AI Engineer">
-<meta property="og:description" content="Models are the easy part. I build what goes around them: coding agents, MCP servers, retrieval.">
+<meta property="og:description" content="I build AI agents that do real work. Coding agents, MCP servers and retrieval systems.">
 <meta property="og:url" content="https://christopher-c.me/">
 <meta property="og:image" content="https://christopher-c.me/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Christopher C, AI engineer. A trace of an agent run: plan, tool calls, tests.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2f1ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-  document.documentElement.classList.add('js');
-  try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
-</script>
-<link rel="stylesheet" href="/css/site.css?v=2">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/css/site.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Christopher C","jobTitle":"AI Engineer","url":"https://christopher-c.me/","worksFor":{"@type":"Organization","name":"Bosch Global Software Technologies"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/christopherc14","https://www.linkedin.com/in/c-christopher-806b79236/"]}</script>
-<script src="/js/main.js?v=2" defer></script>
-<script src="/js/trace.js?v=2" defer></script>
-<script src="/js/nimbus.js?v=2" defer></script>
+<script src="/js/main.js?v=3" defer></script>
+<script src="/js/nimbus.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"><span></span></div>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="name" href="#top" aria-label="Christopher C, back to top">Christopher&nbsp;C<span class="cursor" aria-hidden="true"></span></a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Christopher C</a>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <button class="theme" id="theme" type="button" aria-label="Switch colour theme"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">dark</span></button>
+      <a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section class="hero wrap" id="top" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="label">AI engineer &middot; Bengaluru</p>
-    <h1 id="hero-title"><span class="line">Models are the easy part.</span> <span class="line dim">I build what goes around&nbsp;them.</span></h1>
-    <p class="lede">I&rsquo;m an apprentice engineer at Bosch Global Software Technologies. I work on coding agents and the MCP servers that connect them to tools, APIs and embedded telemetry.</p>
-    <p class="links">
-      <a href="https://github.com/christopherc14" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/c-christopher-806b79236/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:christopherc142003@gmail.com">Email</a>
-    </p>
-  </div>
 
-  <figure class="trace" id="trace" aria-labelledby="trace-caption">
-    <div class="trace-bar">
-      <div class="trace-title"><span class="trace-dot" aria-hidden="true"></span><span>trace</span><span class="trace-id" id="trace-id">run_7f3a</span></div>
-      <div class="trace-scenarios" role="group" aria-label="Example agent run">
-        <button type="button" data-scenario="debug" aria-pressed="true">Fix a test</button>
-        <button type="button" data-scenario="telemetry" aria-pressed="false">Read telemetry</button>
-        <button type="button" data-scenario="docs" aria-pressed="false">Search docs</button>
-      </div>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <p class="eyebrow">AI Engineer at Bosch &middot; Bengaluru</p>
+    <h1>I build AI agents<br>that do real work.</h1>
+    <p class="hero-sub">I&rsquo;m Christopher. I build coding agents and the MCP servers that connect them to tools, APIs and embedded telemetry.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#work">See my work</a>
+      <a class="more" href="#contact">Get in touch</a>
     </div>
-    <div class="trace-task"><span class="k">task</span><p id="trace-task">test_parse_frame fails after the CAN schema change. Find out why and fix it.</p></div>
-    <div class="trace-body">
-      <div class="trace-axis" aria-hidden="true"><span class="axis-name">span</span><div class="axis-ticks" id="trace-ticks"></div></div>
-      <ol class="trace-spans" id="trace-spans" aria-label="Spans in this run"></ol>
-    </div>
-    <div class="trace-inspect" id="trace-inspect" aria-live="polite">
-      <noscript><p class="trace-static">An agent plans, searches the repository through MCP, reads the parser, patches it, runs the tests, and reports back.</p></noscript>
-    </div>
-    <div class="trace-foot">
-      <span class="trace-status" id="trace-status">ready</span>
-      <div class="trace-legend" aria-hidden="true"><i class="k-model">model</i><i class="k-mcp">mcp</i><i class="k-tool">tool</i><i class="k-retrieval">retrieval</i></div>
-      <button type="button" class="trace-replay" id="trace-replay">Replay</button>
-    </div>
-    <figcaption id="trace-caption">How the agents I build work, drawn as a trace. Illustrative runs, not live output. Select a span to inspect it.</figcaption>
-  </figure>
+  </section>
 
-  <dl class="index">
-    <div><dt>Now</dt><dd>Coding agents &amp; MCP servers, Bosch</dd></div>
-    <div><dt>Before</dt><dd>Multi-agent RAG research, IISc</dd></div>
-    <div><dt>Stack</dt><dd>Python, TypeScript, Postgres</dd></div>
-    <div><dt>Local time</dt><dd><span id="clock">Bengaluru</span> <span class="tz">IST</span></dd></div>
-  </dl>
-</section>
+  <!-- How the agents work -->
+  <section class="loop-wrap" aria-labelledby="loop-title">
+    <div class="loop" id="loop">
+      <h2 id="loop-title">How my agents work.</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Plan</h3><p>Break the task into clear steps before touching anything.</p></li>
+        <li><span class="n">2</span><h3>Use tools</h3><p>Search code, read files and query data through MCP servers.</p></li>
+        <li><span class="n">3</span><h3>Check</h3><p>Run the tests and verify the result instead of guessing.</p></li>
+        <li><span class="n">4</span><h3>Deliver</h3><p>Report what changed and why, so a person can review it.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<section class="wrap block" id="work" aria-labelledby="work-title">
-  <div class="section-head">
-    <h2 id="work-title">Selected work</h2>
-    <span class="label">03 projects</span>
-  </div>
+  <!-- Work -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="head">
+      <h2 id="work-title">Selected work.</h2>
+      <p>Three projects, from search and retrieval to agents that check their own answers.</p>
+    </div>
 
-  <article class="case" aria-labelledby="nimbus-title" data-reveal>
-    <header class="case-head">
-      <span class="case-no">01</span>
-      <h3 id="nimbus-title">Nimbus AI</h3>
-      <span class="case-kind">Cloud migration &middot; RAG &middot; Multi-agent</span>
-    </header>
-    <div class="case-grid">
-      <div class="case-copy">
-        <p class="case-lede">A cloud migration assistant grounded in 3,233 real customer stories from AWS, Azure and Google Cloud.</p>
-        <p>Ask how a company like yours moved a workload, and Nimbus finds the closest stories, maps the services across providers, and draws the target architecture.</p>
-        <p>Retrieval is hybrid. pgvector catches intent and Postgres full-text search catches exact service names; Reciprocal Rank Fusion merges the two. Four specialist agents (research, architecture, migration planning, cost) work from the fused results. They write a provider-neutral spec, which a renderer turns into native diagrams.</p>
-        <dl class="case-facts">
-          <div><dt>Built with</dt><dd>Python, FastAPI, Next.js, pgvector, OpenAI Agents SDK</dd></div>
-          <div><dt>Corpus</dt><dd>3,233 stories &middot; 3 providers</dd></div>
-        </dl>
-        <div class="case-actions">
-          <button class="nimbus-launch" id="nimbus-launch" type="button" aria-expanded="false" aria-controls="nimbus-preview">Open interactive preview <span aria-hidden="true">&darr;</span></button>
+    <article class="tile tile-wide reveal" aria-labelledby="nimbus-title">
+      <div class="tile-main">
+        <p class="kicker">Cloud migration &middot; RAG &middot; Multi-agent</p>
+        <h3 id="nimbus-title">Nimbus AI</h3>
+        <p class="tile-lede">A cloud migration assistant built on 3,233 real customer stories from AWS, Azure and Google Cloud.</p>
+        <p>Describe your workload. Nimbus finds companies that made a similar move, compares the services across providers, and draws the target architecture.</p>
+        <p class="stack">Python &middot; FastAPI &middot; Next.js &middot; pgvector &middot; OpenAI Agents SDK</p>
+        <div class="tile-ctas">
+          <button class="btn nimbus-launch" id="nimbus-launch" type="button" aria-expanded="false" aria-controls="nimbus-preview">Try the preview</button>
           <span data-demo="nimbus" hidden></span>
         </div>
       </div>
-      <figure class="case-fig">
-        <svg viewBox="0 0 560 290" role="img" aria-labelledby="sx1-t">
-          <title id="sx1-t">Nimbus pipeline: a query runs vector and full-text search in parallel, results merge with RRF, then route to four specialist agents.</title>
-          <g class="sx-flow">
-            <path d="M88 140H107V70H126"/><path d="M88 140H107V210H126"/>
-            <path d="M246 70H265V140H284"/><path d="M246 210H265V140H284"/>
-            <path d="M362 140H381V40H400"/><path d="M362 140H381V100H400"/><path d="M362 140H381V160H400"/><path d="M362 140H381V220H400"/>
-          </g>
-          <g class="sx-box">
-            <rect rx="3" x="10" y="118" width="78" height="44"/>
-            <rect rx="3" x="126" y="48" width="120" height="44"/><rect rx="3" x="126" y="188" width="120" height="44"/>
-            <rect rx="3" x="284" y="118" width="78" height="44" class="hot"/>
-            <rect rx="3" x="400" y="22" width="150" height="36"/><rect rx="3" x="400" y="82" width="150" height="36"/><rect rx="3" x="400" y="142" width="150" height="36"/><rect rx="3" x="400" y="202" width="150" height="36"/>
-          </g>
-          <g class="sx-t">
-            <text x="49" y="144" text-anchor="middle">query</text>
-            <text x="186" y="68" text-anchor="middle">vector search</text><text x="186" y="82" text-anchor="middle" class="sub">pgvector</text>
-            <text x="186" y="208" text-anchor="middle">full-text</text><text x="186" y="222" text-anchor="middle" class="sub">postgres tsvector</text>
-            <text x="323" y="144" text-anchor="middle">RRF</text>
-            <text x="414" y="44">researcher</text><text x="414" y="104">architect</text><text x="414" y="164">migration</text><text x="414" y="224">finops</text>
-            <text x="10" y="278" class="sub">3,233 indexed stories &middot; AWS / Azure / GCP &rarr; native diagrams</text>
-          </g>
-          <g class="sx-node"><circle cx="107" cy="140" r="3"/><circle cx="265" cy="140" r="3"/><circle cx="381" cy="140" r="3"/></g>
-        </svg>
-        <figcaption>Fig. 1 &mdash; retrieval and agent routing</figcaption>
-      </figure>
-    </div>
+      <div class="how">
+        <h4>How it works</h4>
+        <ol>
+          <li><b>Search two ways.</b> Vector search finds stories by meaning. Keyword search catches exact service names.</li>
+          <li><b>Merge the results.</b> Reciprocal Rank Fusion combines both lists into one ranking.</li>
+          <li><b>Hand off to specialists.</b> Four agents cover research, architecture, migration planning and cost.</li>
+          <li><b>Draw the diagram.</b> One provider-neutral plan becomes a native AWS, Azure or Google Cloud diagram.</li>
+        </ol>
+      </div>
 
-    <div class="nimbus-preview" id="nimbus-preview" hidden tabindex="-1" role="region" aria-label="Nimbus AI interactive guided preview">
-      <div class="nimbus-windowbar"><strong>nimbus / guided preview</strong><div class="nimbus-window-actions"><span>Curated examples</span><button class="nimbus-close" type="button" data-close-preview aria-label="Close Nimbus preview">Close</button></div></div>
-      <div class="nimbus-workspace">
-        <aside class="nimbus-sidebar"><span class="nimbus-label">Sample briefs</span>
-          <div class="nimbus-scenarios" role="group" aria-label="Sample project brief"><button type="button" data-scenario="commerce" aria-pressed="true"><span>01</span> E-commerce migration</button><button type="button" data-scenario="analytics" aria-pressed="false"><span>02</span> Event analytics</button><button type="button" data-scenario="application" aria-pressed="false"><span>03</span> Cross-cloud application</button></div>
-          <p class="nimbus-sample-note">Hand-written examples that explain the workflow. They don&rsquo;t call the live app.</p></aside>
-        <div class="nimbus-stage"><span class="nimbus-label">Input</span><p class="nimbus-prompt" id="nimbus-prompt">Plan a cloud migration for an e-commerce platform with a containerized API, PostgreSQL, and product images.</p>
-          <div class="nimbus-controls"><span class="nimbus-label">Provider</span><div class="nimbus-clouds" role="group" aria-label="Cloud provider"><button type="button" data-cloud="aws" aria-pressed="true">AWS</button><button type="button" data-cloud="azure" aria-pressed="false">Azure</button><button type="button" data-cloud="gcp" aria-pressed="false">GCP</button></div></div>
-          <div class="nimbus-result-heading"><h4 id="nimbus-result-title">E-commerce architecture</h4><span class="nimbus-cloud-name" id="nimbus-cloud-name">AWS</span></div>
-          <div class="nimbus-tabs" role="tablist" aria-label="Explore sample output"><button type="button" role="tab" id="nimbus-tab-architecture" data-view="architecture" aria-selected="true" aria-controls="nimbus-output">Architecture</button><button type="button" role="tab" id="nimbus-tab-mapping" data-view="mapping" aria-selected="false" aria-controls="nimbus-output" tabindex="-1">Service mapping</button><button type="button" role="tab" id="nimbus-tab-agents" data-view="agents" aria-selected="false" aria-controls="nimbus-output" tabindex="-1">Agent workflow</button></div>
-          <div class="nimbus-output" id="nimbus-output" role="tabpanel" aria-labelledby="nimbus-tab-architecture" tabindex="0"></div>
-          <div class="nimbus-focus"><span class="nimbus-label">Planning consideration</span><p id="nimbus-focus">Validate database compatibility, plan a staged cutover, and test rollback before moving production traffic.</p></div>
-          <p class="sr-only" id="nimbus-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="nimbus-preview" id="nimbus-preview" hidden tabindex="-1" role="region" aria-label="Nimbus AI guided preview">
+        <div class="np-top">
+          <p><b>Nimbus preview</b> <span>Hand-written examples. No live AI calls.</span></p>
+          <button class="np-close" type="button" data-close-preview aria-label="Close preview">Close</button>
+        </div>
+        <div class="np-controls">
+          <div class="seg" role="group" aria-label="Sample brief">
+            <button type="button" data-scenario="commerce" aria-pressed="true">E-commerce</button>
+            <button type="button" data-scenario="analytics" aria-pressed="false">Analytics</button>
+            <button type="button" data-scenario="application" aria-pressed="false">Cross-cloud</button>
+          </div>
+          <div class="seg" role="group" aria-label="Cloud provider">
+            <button type="button" data-cloud="aws" aria-pressed="true">AWS</button>
+            <button type="button" data-cloud="azure" aria-pressed="false">Azure</button>
+            <button type="button" data-cloud="gcp" aria-pressed="false">GCP</button>
+          </div>
+        </div>
+        <p class="np-prompt" id="nimbus-prompt">Plan a cloud migration for an e-commerce platform with a containerized API, PostgreSQL, and product images.</p>
+        <div class="np-result-head"><h4 id="nimbus-result-title">E-commerce architecture</h4><span id="nimbus-cloud-name">AWS</span></div>
+        <div class="np-tabs" role="tablist" aria-label="Sample output">
+          <button type="button" role="tab" id="nimbus-tab-architecture" data-view="architecture" aria-selected="true" aria-controls="nimbus-output">Architecture</button>
+          <button type="button" role="tab" id="nimbus-tab-mapping" data-view="mapping" aria-selected="false" aria-controls="nimbus-output" tabindex="-1">Service mapping</button>
+          <button type="button" role="tab" id="nimbus-tab-agents" data-view="agents" aria-selected="false" aria-controls="nimbus-output" tabindex="-1">Agents</button>
+        </div>
+        <div class="nimbus-output" id="nimbus-output" role="tabpanel" aria-labelledby="nimbus-tab-architecture" tabindex="0"></div>
+        <div class="np-note"><b>Worth checking:</b> <span id="nimbus-focus">Validate database compatibility, plan a staged cutover, and test rollback before moving production traffic.</span></div>
+        <p class="sr-only" id="nimbus-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </article>
+
+    <div class="tile-row">
+      <article class="tile reveal" aria-labelledby="search-title">
+        <p class="kicker">AI search &middot; Data pipelines</p>
+        <h3 id="search-title">Share of AI Search</h3>
+        <p class="tile-lede">When people ask an AI assistant for a recommendation, which brands come up? This tool measures it.</p>
+        <div class="how">
+          <h4>How it works</h4>
+          <ol>
+            <li>Ask ChatGPT, Gemini, Perplexity and Claude the same questions.</li>
+            <li>Find every brand mention in their answers.</li>
+            <li>Score each mention for relevance and frequency, then compare share across providers.</li>
+          </ol>
+        </div>
+        <p class="stack">LLM APIs &middot; Data pipelines &middot; Relevance scoring</p>
+        <span data-demo="ai-search" hidden></span>
+      </article>
+
+      <article class="tile reveal" aria-labelledby="tutor-title">
+        <p class="kicker">Agents &middot; MCP &middot; Education</p>
+        <h3 id="tutor-title">AI Math Tutor</h3>
+        <p class="tile-lede">A tutor that shows the working behind every answer and catches its own mistakes before a student sees them.</p>
+        <div class="how">
+          <h4>How it works</h4>
+          <ol>
+            <li>Solve the problem step by step through an MCP workflow.</li>
+            <li>Check each step and send mistakes back for correction.</li>
+            <li>A person reviews the explanation before it&rsquo;s accepted.</li>
+          </ol>
+        </div>
+        <p class="stack">MCP &middot; Structured reasoning &middot; Human review</p>
+        <span data-demo="math-tutor" hidden></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="head">
+      <h2 id="exp-title">Experience.</h2>
+    </div>
+    <ol class="jobs reveal">
+      <li>
+        <p class="when">Jul 2026 &ndash; Now <span class="badge">Current</span></p>
+        <div>
+          <h3>Apprentice</h3>
+          <p class="org">Bosch Global Software Technologies</p>
+          <p>I build coding agents that generate code, debug and analyse repositories. I also develop MCP servers that connect models to tools, APIs and embedded telemetry, and I&rsquo;m working on fine-tuning models for embedded inference.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">Jan &ndash; Jun 2026</p>
+        <div>
+          <h3>AI Intern</h3>
+          <p class="org">Bosch Global Software Technologies</p>
+          <p>Worked on multi-agent systems for enterprise automation, connecting planning and tool use to APIs and company data.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">Sep 2025 &ndash; Jan 2026</p>
+        <div>
+          <h3>Research Intern</h3>
+          <p class="org">Indian Institute of Science, Bengaluru</p>
+          <p>Helped build and evaluate multi-agent and retrieval-augmented generation (RAG) systems for engineering use cases.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- About -->
+  <section class="band" id="about" aria-labelledby="about-title">
+    <div class="section">
+      <div class="head">
+        <h2 id="about-title">About.</h2>
+      </div>
+      <p class="statement reveal">Most of my work sits between the AI model and the software around it: search, APIs, tool calling, and the data pipelines that hold it all together.</p>
+      <div class="cards reveal">
+        <div class="card">
+          <h3>Skills</h3>
+          <dl>
+            <dt>AI</dt><dd>Agents SDK, MCP, RAG, NLP, fine-tuning</dd>
+            <dt>Backend &amp; data</dt><dd>Python, FastAPI, PostgreSQL, SQL, PySpark, Node.js</dd>
+            <dt>Web &amp; cloud</dt><dd>TypeScript, React, Next.js, AWS, Docker, CI/CD</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <dl>
+            <dt>2023 &ndash; 2026</dt><dd>B.E. Computer Science (AI &amp; ML)<br>MS Ramaiah Institute of Technology</dd>
+            <dt>2020 &ndash; 2023</dt><dd>Diploma<br>Dr. G S Melkote Rural Polytechnic</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul>
+            <li>AWS Certified Cloud Practitioner</li>
+            <li>Oracle OCI 2025 Generative AI Professional</li>
+            <li>Google Cloud: Gemini RAG, Prompt Design in Vertex AI</li>
+            <li>Deloitte: Data Analytics Job Simulation</li>
+          </ul>
         </div>
       </div>
+      <p class="aside reveal">Outside work: Toastmasters and inter-collegiate volleyball.</p>
     </div>
-  </article>
+  </section>
 
-  <article class="case" aria-labelledby="search-title" data-reveal>
-    <header class="case-head">
-      <span class="case-no">02</span>
-      <h3 id="search-title">Share of AI Search</h3>
-      <span class="case-kind">AI search &middot; Data pipelines</span>
-    </header>
-    <div class="case-grid">
-      <div class="case-copy">
-        <p class="case-lede">When people ask an assistant for a recommendation, which brands get mentioned? This tool measures that.</p>
-        <p>It sends the same questions to ChatGPT, Gemini, Perplexity and Claude, collects the answers, and pulls out every brand mention. Each mention is scored on relevance and frequency, so a brand&rsquo;s share can be compared across providers. The results then feed content recommendations.</p>
-        <dl class="case-facts">
-          <div><dt>Built with</dt><dd>LLM APIs, data pipelines, semantic relevance scoring</dd></div>
-          <div><dt>Providers</dt><dd>ChatGPT &middot; Gemini &middot; Perplexity &middot; Claude</dd></div>
-        </dl>
-        <div class="case-actions"><span data-demo="ai-search" hidden></span></div>
-      </div>
-      <figure class="case-fig">
-        <svg viewBox="0 0 560 290" role="img" aria-labelledby="sx2-t">
-          <title id="sx2-t">Share of AI Search pipeline: four providers feed mention extraction, then relevance and frequency scoring, then share by brand.</title>
-          <g class="sx-flow">
-            <path d="M114 48H142V140H170"/><path d="M114 108H142V140H170"/><path d="M114 168H142V140H170"/><path d="M114 228H142V140H170"/>
-            <path d="M300 140H336"/><path d="M446 140H466"/>
-          </g>
-          <g class="sx-box">
-            <rect rx="3" x="10" y="30" width="104" height="36"/><rect rx="3" x="10" y="90" width="104" height="36"/><rect rx="3" x="10" y="150" width="104" height="36"/><rect rx="3" x="10" y="210" width="104" height="36"/>
-            <rect rx="3" x="170" y="118" width="130" height="44"/>
-            <rect rx="3" x="336" y="118" width="110" height="44" class="hot"/>
-            <rect rx="3" x="466" y="88" width="84" height="104"/>
-          </g>
-          <g class="sx-t">
-            <text x="24" y="52">ChatGPT</text><text x="24" y="112">Gemini</text><text x="24" y="172">Perplexity</text><text x="24" y="232">Claude</text>
-            <text x="235" y="138" text-anchor="middle">extract</text><text x="235" y="152" text-anchor="middle" class="sub">brand mentions</text>
-            <text x="391" y="138" text-anchor="middle">score</text><text x="391" y="152" text-anchor="middle" class="sub">relevance &times; freq</text>
-            <text x="478" y="108" class="sub">share</text>
-            <text x="10" y="278" class="sub">same prompts &rarr; four assistants &rarr; comparable share</text>
-          </g>
-          <g class="sx-bars"><rect rx="3" x="478" y="118" width="58" height="8"/><rect rx="3" x="478" y="134" width="40" height="8"/><rect rx="3" x="478" y="150" width="26" height="8"/><rect rx="3" x="478" y="166" width="14" height="8"/></g>
-          <g class="sx-node"><circle cx="142" cy="140" r="3"/></g>
-        </svg>
-        <figcaption>Fig. 2 &mdash; collection to comparable share</figcaption>
-      </figure>
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Let&rsquo;s talk.</h2>
+    <p>Open to AI engineering roles, questions about a project, or a conversation about agents.</p>
+    <a class="btn btn-lg" href="mailto:christopherc142003@gmail.com">christopherc142003@gmail.com</a>
+    <div class="contact-links">
+      <button id="copy-email" class="more" type="button" data-email="christopherc142003@gmail.com">Copy email</button>
+      <a class="more" href="https://www.linkedin.com/in/c-christopher-806b79236/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="more" href="https://github.com/christopherc14" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
-  </article>
-
-  <article class="case" aria-labelledby="tutor-title" data-reveal>
-    <header class="case-head">
-      <span class="case-no">03</span>
-      <h3 id="tutor-title">AI Math Tutor Agent</h3>
-      <span class="case-kind">Agents &middot; MCP &middot; Education</span>
-    </header>
-    <div class="case-grid">
-      <div class="case-copy">
-        <p class="case-lede">A tutor that shows the working behind an answer, and catches its own mistakes before a student sees them.</p>
-        <p>The reasoning runs as an MCP workflow that breaks a problem into steps. An error check reviews each step and sends faulty ones back for correction. A person reviews the explanation before it is accepted, because a confident wrong answer is the worst thing a tutor can give.</p>
-        <dl class="case-facts">
-          <div><dt>Built with</dt><dd>MCP, structured reasoning, human review</dd></div>
-          <div><dt>Loop</dt><dd>Reason &rarr; check &rarr; revise &rarr; review</dd></div>
-        </dl>
-        <div class="case-actions"><span data-demo="math-tutor" hidden></span></div>
-      </div>
-      <figure class="case-fig">
-        <svg viewBox="0 0 560 290" role="img" aria-labelledby="sx3-t">
-          <title id="sx3-t">Math tutor loop: problem goes to MCP reasoning, then step checking; errors loop back for revision; checked work goes to human review, then is accepted.</title>
-          <g class="sx-flow">
-            <path d="M100 150H140"/><path d="M250 150H290"/><path d="M400 150H430"/>
-            <path d="M345 128V70H195V128" class="loop"/>
-            <path d="M490 172V232H430"/>
-          </g>
-          <g class="sx-box">
-            <rect rx="3" x="10" y="128" width="90" height="44"/>
-            <rect rx="3" x="140" y="128" width="110" height="44"/>
-            <rect rx="3" x="290" y="128" width="110" height="44" class="hot"/>
-            <rect rx="3" x="430" y="128" width="120" height="44"/>
-          </g>
-          <g class="sx-t">
-            <text x="55" y="154" text-anchor="middle">problem</text>
-            <text x="195" y="148" text-anchor="middle">reason</text><text x="195" y="162" text-anchor="middle" class="sub">MCP workflow</text>
-            <text x="345" y="148" text-anchor="middle">check steps</text><text x="345" y="162" text-anchor="middle" class="sub">error detection</text>
-            <text x="490" y="148" text-anchor="middle">human</text><text x="490" y="162" text-anchor="middle" class="sub">review</text>
-            <text x="270" y="60" text-anchor="middle" class="sub">error found &rarr; revise</text>
-            <text x="420" y="236" text-anchor="end">accepted explanation</text>
-            <text x="10" y="278" class="sub">nothing reaches a student unchecked</text>
-          </g>
-          <g class="sx-node"><circle cx="345" cy="70" r="3"/><circle cx="195" cy="70" r="3"/></g>
-        </svg>
-        <figcaption>Fig. 3 &mdash; the correction loop</figcaption>
-      </figure>
-    </div>
-  </article>
-</section>
-
-<section class="wrap block" id="experience" aria-labelledby="experience-title">
-  <div class="section-head">
-    <h2 id="experience-title">Experience</h2>
-    <span class="label">2025 &ndash; now</span>
-  </div>
-  <ol class="register" data-reveal>
-    <li class="row">
-      <span class="meta"><span class="now">Now</span> Jul 2026 &ndash;</span>
-      <div>
-        <h3>Apprentice <span class="at">Bosch Global Software Technologies</span></h3>
-        <p>Building coding agents for code generation, debugging and repository analysis. Developing MCP servers that connect models to tools, APIs and embedded telemetry. Also working on training and fine-tuning specialised models for embedded inference.</p>
-      </div>
-      <span class="meta tag">Agents &middot; MCP</span>
-    </li>
-    <li class="row">
-      <span class="meta">Jan &ndash; Jun 2026</span>
-      <div>
-        <h3>AI Intern <span class="at">Bosch Global Software Technologies</span></h3>
-        <p>Worked on multi-agent systems for enterprise automation, connecting planning and tool execution to APIs and enterprise data.</p>
-      </div>
-      <span class="meta tag">Multi-agent</span>
-    </li>
-    <li class="row">
-      <span class="meta">Sep 2025 &ndash; Jan 2026</span>
-      <div>
-        <h3>Research Intern <span class="at">Indian Institute of Science, Bengaluru</span></h3>
-        <p>Helped develop and evaluate multi-agent and retrieval-augmented generation systems for engineering use cases.</p>
-      </div>
-      <span class="meta tag">RAG &middot; Research</span>
-    </li>
-  </ol>
-</section>
-
-<section class="wrap block" id="about" aria-labelledby="about-title">
-  <div class="section-head">
-    <h2 id="about-title">About</h2>
-    <span class="label">Background</span>
-  </div>
-  <div class="about" data-reveal>
-    <div class="about-copy">
-      <p class="big">Most of my work sits between the model and the software around it: retrieval, APIs, tool calling, and the data pipelines that hold it all up.</p>
-      <p>I studied Computer Science and Engineering, specialising in AI and Machine Learning, at MS Ramaiah Institute of Technology, after a diploma at Dr. G S Melkote Rural Polytechnic.</p>
-      <p>Away from the keyboard I&rsquo;ve spent time at Toastmasters and played inter-collegiate volleyball.</p>
-    </div>
-    <div class="about-side">
-      <h3 class="label">Toolkit</h3>
-      <dl class="kv">
-        <div><dt>AI &amp; retrieval</dt><dd>Agents SDK, MCP, RAG, NLP, fine-tuning</dd></div>
-        <div><dt>Backend &amp; data</dt><dd>Python, FastAPI, PostgreSQL, SQL, PySpark, Node.js</dd></div>
-        <div><dt>Web &amp; infra</dt><dd>TypeScript, React, Next.js, AWS, Docker, CI/CD</dd></div>
-      </dl>
-      <h3 class="label">Education</h3>
-      <dl class="kv">
-        <div><dt>2023 &ndash; 2026</dt><dd>B.E. Computer Science (AI &amp; ML)<br><span>MS Ramaiah Institute of Technology</span></dd></div>
-        <div><dt>2020 &ndash; 2023</dt><dd>Diploma<br><span>Dr. G S Melkote Rural Polytechnic</span></dd></div>
-      </dl>
-      <h3 class="label">Certifications</h3>
-      <ul class="certs">
-        <li>AWS Certified Cloud Practitioner</li>
-        <li>Oracle OCI 2025 Generative AI Professional</li>
-        <li>Google Cloud: Gemini RAG, Gemini &amp; Streamlit, Prompt Design in Vertex AI</li>
-        <li>Deloitte / Forage: Data Analytics Job Simulation</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="wrap block contact" id="contact" aria-labelledby="contact-title">
-  <div class="section-head">
-    <h2 id="contact-title">Contact</h2>
-    <span class="label">Bengaluru · UTC+05:30</span>
-  </div>
-  <p class="contact-line">For AI engineering roles, questions about a project, or a conversation about agents, write to</p>
-  <a class="mail" href="mailto:christopherc142003@gmail.com">christopherc142003<wbr>@gmail.com</a>
-  <div class="contact-actions">
-    <button id="copy-email" type="button" data-email="christopherc142003@gmail.com">Copy address</button>
-    <a href="https://github.com/christopherc14" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-    <a href="https://www.linkedin.com/in/c-christopher-806b79236/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-    <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-  </div>
-</section>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+  </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
+<footer class="foot">
+  <div class="foot-in">
     <span>&copy; 2026 Christopher C</span>
-    <span>Bengaluru, India &middot; <span id="clock-foot">UTC+05:30</span></span>
-    <a href="#top">Back to top &uarr;</a>
+    <span>Bengaluru, India</span>
   </div>
 </footer>
 </body>
