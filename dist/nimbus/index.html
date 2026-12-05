@@ -10,13 +10,15 @@
 <meta property="og:image" content="https://christopher-c.me/og.png">
 <meta name="theme-color" content="#f5f5f2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=7">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=8">
+<script src="/js/canvas.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
-  <a class="mark" href="/" aria-label="Christopher C, home">CC</a>
+  <a class="mark" href="/">Christopher C</a>
   <nav aria-label="Main"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav>
 </div></header>
 
@@ -30,6 +32,22 @@
     <div>
       <p class="sum">Nimbus is a cloud migration assistant built on 3,233 customer stories from AWS, Azure and Google Cloud. You describe a workload; it finds teams that made a similar move and plans yours.</p>
       <dl><dt>My part</dt><dd>Hybrid search and the agent hand-off</dd><dt>Stack</dt><dd>Python, FastAPI, Next.js, pgvector, OpenAI Agents SDK</dd></dl>
+    </div>
+  </section>
+
+  <section class="cs" aria-labelledby="try-title">
+    <h2 id="try-title"><span class="n">00</span>Try it</h2>
+    <div class="body">
+      <figure class="canvas" id="nimbus" aria-labelledby="nimbus-title">
+        <div class="c-head"><h2 id="nimbus-title">Nimbus<span>plans a cloud migration</span></h2><span class="tag">Curated example</span></div>
+        <div class="c-brief">
+          <div><span class="label">Brief</span><p id="brief">Plan a cloud migration for an e-commerce platform with a containerized API, PostgreSQL, and product images.</p></div>
+          <div class="switch" role="group" aria-label="Example workload"><button type="button" data-s="storefront" aria-pressed="true">Storefront</button><button type="button" data-s="analytics" aria-pressed="false">Event analytics</button></div>
+        </div>
+        <div class="c-diagram"><svg id="topology" viewBox="0 0 780 300" role="img" aria-labelledby="topo-desc"><desc id="topo-desc">Storefront architecture on AWS.</desc></svg></div>
+        <div class="c-why" id="why-wrap" aria-live="polite"><span class="sq" aria-hidden="true"></span><p id="why"></p></div>
+        <div class="c-foot">AWS shown. Nimbus maps the same plan to Azure and Google Cloud.</div>
+      </figure>
     </div>
   </section>
 

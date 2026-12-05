@@ -14,14 +14,17 @@ Then open http://localhost:4173.
 
 | Path | What it is |
 | --- | --- |
-| `dist/index.html` | Home: name, positioning, the Nimbus canvas, work, experience, contact |
-| `dist/js/canvas.js` | Nimbus canvas. Two curated plans in `PLANS` (nodes, edges, layout cells, `focus` node, consequence sentence) |
+| `dist/index.html` | Home: intro, the 3D stack, work, experience, contact |
+| `dist/js/scene.js` | The 3D stack (three.js). Parts in `NODES`, connections in `LINKS`, example runs in `RUNS` |
+| `dist/vendor/three.module.min.js` | three.js r160, self-hosted (MIT, see `three.LICENSE`) |
+| `dist/assets/stack.png` | Still of the stack, shown if WebGL is unavailable |
+| `dist/js/canvas.js` | Nimbus canvas on the case study page. Two curated plans in `PLANS` (nodes, edges, layout cells, `focus` node, consequence sentence) |
 | `dist/nimbus/` | Case study: how Nimbus finds a migration worth learning from |
 | `dist/share-of-ai-search/` | Walkthrough with an illustrative prompt and scoring example |
 | `dist/math-tutor/` | Walkthrough of one correction loop |
 | `dist/css/site.css` | All styles. Tokens at the top |
 | `dist/js/main.js` | Copy-email button |
-| `dist/fonts/` | Archivo (variable, with width axis), SIL OFL 1.1 |
+| `dist/fonts/` | Instrument Serif and Inter, SIL OFL 1.1 |
 | `dist/og.png` | Social share image |
 | `dist/CNAME` | Custom domain: christopher-c.me |
 
