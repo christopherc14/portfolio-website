@@ -16,7 +16,7 @@ Then open http://localhost:4173.
 | --- | --- |
 | `dist/index.html` | All page content and metadata |
 | `dist/css/site.css` | Colours, type and layout |
-| `dist/js/main.js` | Cursor spotlight, active section in the side nav, fade-ins, copy email. `PROJECT_DEMOS` holds live demo URLs |
+| `dist/js/main.js` | Rotating "I build ___" line, cursor spotlight and card glow, active section in the side nav, fade-ins, copy email. `PROJECT_DEMOS` holds live demo URLs |
 | `dist/js/nimbus.js` | Nimbus guided preview (curated examples, no backend calls) |
 | `dist/fonts/` | Inter, self-hosted (SIL OFL 1.1, see `OFL.txt`) |
 | `dist/og.png` | 1200×630 social share image |

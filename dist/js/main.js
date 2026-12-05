@@ -21,6 +21,49 @@ const PROJECT_DEMOS = {
     document.addEventListener('pointerleave', () => spot.classList.remove('on'));
   }
 
+  // Light inside each project card follows the cursor.
+  document.querySelectorAll('.glow').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  });
+
+  // "I build ___." rotates through what I work on.
+  const rot = document.getElementById('rot');
+  if (rot) {
+    const words = ['coding agents', 'MCP servers', 'RAG systems', 'multi-agent tools'];
+    rot.setAttribute('aria-label', words.join(', '));
+    let i = 0;
+    const word = rot.querySelector('.rot-word');
+    word.setAttribute('aria-hidden', 'true');
+    // Reserve the width of the longest word so the line never jumps.
+    const sizer = document.createElement('span');
+    sizer.className = 'rot-word';
+    sizer.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    rot.append(sizer);
+    let widths = [];
+    const measure = () => { widths = words.map(w => { sizer.textContent = w; return Math.ceil(sizer.getBoundingClientRect().width); }); fit(); };
+    const fit = () => { if (widths[i]) rot.style.width = widths[i] + 'px'; };
+    rot.style.transition = reduce ? 'none' : 'width .45s cubic-bezier(.2,.7,.2,1)';
+    measure();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
+    addEventListener('resize', measure);
+    if (!reduce) setInterval(() => {
+      word.classList.add('out');
+      setTimeout(() => {
+        i = (i + 1) % words.length;
+        word.textContent = words[i];
+        fit();
+        word.classList.remove('out');
+        word.classList.add('in-start');
+        word.offsetWidth; // restart the transition
+        word.classList.remove('in-start');
+      }, 450);
+    }, 2600);
+  }
+
   const blocks = [...document.querySelectorAll('.block')];
 
   if ('IntersectionObserver' in window) {
