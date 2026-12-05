@@ -233,3 +233,13 @@ button { font: inherit; color: inherit; }
 .stage.compact .nlabel:not(.on):not(.hover) { display: none; }
 .stage.compact .plabel { font-size: 9.5px; }
 @media (max-width: 1000px) { .stage-view { aspect-ratio: .82; max-height: 620px; } }
+
+/* ---------- education ---------- */
+.edu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 56px; align-items: start; }
+.edu .xp li { grid-template-columns: 200px minmax(0, 1fr); }
+.certs { padding-top: 20px; }
+.certs ul { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.certs li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.certs b { display: block; font: 400 20px/1.2 var(--serif); }
+.certs span { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+@media (max-width: 1000px) { .edu { grid-template-columns: minmax(0, 1fr); } .edu .xp li { grid-template-columns: minmax(0, 1fr); } }
