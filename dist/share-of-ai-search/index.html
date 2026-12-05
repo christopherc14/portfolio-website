@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share of AI Search — Christopher C</title>
+<meta name="description" content="Which brands do AI assistants recommend? A pipeline that asks ChatGPT, Gemini, Perplexity and Claude the same question and measures each brand's share.">
+<link rel="canonical" href="https://christopher-c.me/share-of-ai-search/">
+<meta property="og:image" content="https://christopher-c.me/og.png">
+<meta name="theme-color" content="#f5f5f2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="/" aria-label="Christopher C, home">CC</a>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="/#work">← All work</a></p>
+  <section class="p-hero">
+    <div>
+      <p class="label">Walkthrough · Share of AI Search</p>
+      <h1>Which brands do AI assistants recommend?</h1>
+    </div>
+    <div>
+      <p class="sum">More buying decisions start with a question to an AI assistant. This pipeline asks four of them the same question and measures how often, and how strongly, each brand is recommended.</p>
+      <dl><dt>My part</dt><dd>The collection, extraction and scoring pipeline</dd><dt>Stack</dt><dd>LLM APIs, data pipelines, relevance scoring</dd></dl>
+    </div>
+  </section>
+
+  <p class="ill" style="margin-top:20px">Everything below is an illustrative example. Brand names are placeholders and the numbers are made up to show how the method works.</p>
+
+  <section class="cs">
+    <h2><span class="n">01</span>Ask the same question</h2>
+    <div class="body">
+      <p class="box ink quote">“Which project management tool should a 10-person startup use?”</p>
+      <p>The same prompt goes to ChatGPT, Gemini, Perplexity and Claude, so the answers can be compared directly.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">02</span>Find every brand mention</h2>
+    <div class="body">
+      <p>Each answer is parsed for the brands it names, in the order it recommends them.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Assistant</th><th>Recommended, in order</th></tr></thead>
+          <tbody>
+            <tr><td><b>ChatGPT</b></td><td>Brand A, Brand B</td></tr>
+            <tr><td><b>Gemini</b></td><td>Brand B, Brand A, Brand C</td></tr>
+            <tr><td><b>Perplexity</b></td><td>Brand A, Brand C</td></tr>
+            <tr><td><b>Claude</b></td><td>Brand A, Brand B</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">03</span>Score and compare</h2>
+    <div class="body">
+      <p>A mention near the top of a direct recommendation counts for more than a passing reference. Each brand gets a score from <b>frequency</b> (how many assistants mention it) and <b>relevance</b> (how directly it's recommended). Share is each brand's score divided by the total.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Brand</th><th class="num">Mentions</th><th class="num">Avg. relevance</th><th class="num">Score</th><th class="num">Share</th></tr></thead>
+          <tbody>
+            <tr class="win"><td><b>Brand A</b></td><td class="num">4 of 4</td><td class="num">0.9</td><td class="num">3.6</td><td class="num">54%</td></tr>
+            <tr><td><b>Brand B</b></td><td class="num">3 of 4</td><td class="num">0.7</td><td class="num">2.1</td><td class="num">31%</td></tr>
+            <tr><td><b>Brand C</b></td><td class="num">2 of 4</td><td class="num">0.5</td><td class="num">1.0</td><td class="num">15%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ill">Simplified scoring for illustration: score = mentions × average relevance; share = score ÷ 6.7.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">04</span>What I built</h2>
+    <div class="body">
+      <ol class="flow">
+        <li><span class="i">1</span><span><b>Collect</b> responses from four providers for the same set of prompts.</span></li>
+        <li><span class="i">2</span><span><b>Extract</b> brand mentions from each answer.</span></li>
+        <li><span class="i">3</span><span><b>Score</b> each mention on relevance and frequency, and compute share per provider.</span></li>
+        <li><span class="i">4</span><span><b>Recommend</b> content changes based on where a brand is missing or ranked low.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav class="next-proj" aria-label="More work"><a href="/nimbus/">← Nimbus AI</a><a href="/math-tutor/">Next: AI Math Tutor →</a></nav>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Christopher C</span><a href="/">christopher-c.me</a></div></footer>
+</body>
+</html>

@@ -14,21 +14,22 @@ Then open http://localhost:4173.
 
 | Path | What it is |
 | --- | --- |
-| `dist/index.html` | All page content and metadata |
-| `dist/css/site.css` | Colours, type and layout |
-| `dist/js/main.js` | Rotating "I build ___" line, cursor spotlight and card glow, active section in the side nav, fade-ins, copy email. `PROJECT_DEMOS` holds live demo URLs |
-| `dist/js/nimbus.js` | Nimbus guided preview (curated examples, no backend calls) |
-| `dist/fonts/` | Inter, self-hosted (SIL OFL 1.1, see `OFL.txt`) |
-| `dist/og.png` | 1200×630 social share image |
+| `dist/index.html` | Home: name, positioning, the Nimbus canvas, work, experience, contact |
+| `dist/js/canvas.js` | Nimbus canvas. Two curated plans in `PLANS` (nodes, edges, layout cells, `focus` node, consequence sentence) |
+| `dist/nimbus/` | Case study: how Nimbus finds a migration worth learning from |
+| `dist/share-of-ai-search/` | Walkthrough with an illustrative prompt and scoring example |
+| `dist/math-tutor/` | Walkthrough of one correction loop |
+| `dist/css/site.css` | All styles. Tokens at the top |
+| `dist/js/main.js` | Copy-email button |
+| `dist/fonts/` | Archivo (variable, with width axis), SIL OFL 1.1 |
+| `dist/og.png` | Social share image |
 | `dist/CNAME` | Custom domain: christopher-c.me |
 
 ## Editing
 
-- **Add a live demo link**: set the matching key in `PROJECT_DEMOS` in `dist/js/main.js` to an `https://` URL. An "Open live app" button appears on that project.
-- **Colours and fonts**: tokens sit at the top of `dist/css/site.css`.
-- After changing CSS or JS, bump the `?v=` query on its tag in `index.html` so browsers drop the cached copy.
-
-The Nimbus preview examples are hand-written. They show how the system works and are not live model output.
+- **Nimbus canvas**: edit `PLANS` in `dist/js/canvas.js`. Each node sits in a grid cell for the wide (`h`) and narrow (`v`) layout; `focus` is the node the accent marks, and `why` is the sentence under the diagram.
+- **Examples marked "illustrative"** (Nimbus ranking, Share of AI Search table, Math Tutor run) should be replaced with public-safe captures from real runs when available.
+- After changing CSS or JS, bump the `?v=` query on its tag so browsers drop the cached copy.
 
 ## Deploy
 

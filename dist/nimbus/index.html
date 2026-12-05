@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus AI case study — Christopher C</title>
+<meta name="description" content="How Nimbus finds a cloud migration worth learning from: hybrid search over 3,233 customer stories, fused by rank, handed to four specialist agents.">
+<link rel="canonical" href="https://christopher-c.me/nimbus/">
+<meta property="og:title" content="How does Nimbus find a migration worth learning from?">
+<meta property="og:image" content="https://christopher-c.me/og.png">
+<meta name="theme-color" content="#f5f5f2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="/" aria-label="Christopher C, home">CC</a>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="/#work">← All work</a></p>
+  <section class="p-hero">
+    <div>
+      <p class="label">Case study · Nimbus AI</p>
+      <h1>How does Nimbus find a migration worth learning from?</h1>
+    </div>
+    <div>
+      <p class="sum">Nimbus is a cloud migration assistant built on 3,233 customer stories from AWS, Azure and Google Cloud. You describe a workload; it finds teams that made a similar move and plans yours.</p>
+      <dl><dt>My part</dt><dd>Hybrid search and the agent hand-off</dd><dt>Stack</dt><dd>Python, FastAPI, Next.js, pgvector, OpenAI Agents SDK</dd></dl>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">01</span>The brief</h2>
+    <div class="body">
+      <p class="box ink quote">“Plan a cloud migration for an e-commerce platform with a containerized API, PostgreSQL, and product images.”</p>
+      <p>That sentence carries three needs: run the API, keep the data in PostgreSQL, and store the images. A useful precedent is a company that moved the same shape of system, and ideally hit the same risk: the database.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">02</span>Two searches, one ranking</h2>
+    <div class="body">
+      <p>No single search finds that precedent reliably. <b>Vector search</b> finds stories that describe the same situation in different words. <b>Full-text search</b> catches exact names, like PostgreSQL, that embeddings tend to blur. Nimbus runs both over the same PostgreSQL database, then merges them with <b>Reciprocal Rank Fusion</b>: each story scores 1&nbsp;/&nbsp;(k&nbsp;+&nbsp;rank) from each list, and the scores add up.</p>
+      <figure class="fig box">
+        <svg viewBox="0 0 640 170" role="img" aria-label="The brief goes to vector search and full-text search in parallel; both ranked lists merge in Reciprocal Rank Fusion, which returns the top stories.">
+          <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111110"/></marker></defs>
+          <g font-family="Archivo, Arial, sans-serif">
+            <rect x="2" y="60" width="110" height="50" fill="#fff" stroke="#111110" stroke-width="1.5"/><text x="57" y="90" text-anchor="middle" font-size="15" font-weight="650" fill="#111110">Brief</text>
+            <rect x="170" y="8" width="160" height="56" fill="#fff" stroke="#111110" stroke-width="1.5"/><text x="250" y="32" text-anchor="middle" font-size="15" font-weight="650" fill="#111110">Vector search</text><text x="250" y="51" text-anchor="middle" font-size="13" fill="#676762">pgvector · meaning</text>
+            <rect x="170" y="106" width="160" height="56" fill="#fff" stroke="#111110" stroke-width="1.5"/><text x="250" y="130" text-anchor="middle" font-size="15" font-weight="650" fill="#111110">Full-text search</text><text x="250" y="149" text-anchor="middle" font-size="13" fill="#676762">exact names</text>
+            <rect x="390" y="60" width="100" height="50" fill="#fff0e8" stroke="#ff4f00" stroke-width="2.5"/><text x="440" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#111110">RRF</text>
+            <rect x="540" y="60" width="98" height="50" fill="#fff" stroke="#111110" stroke-width="1.5"/><text x="589" y="83" text-anchor="middle" font-size="15" font-weight="650" fill="#111110">Top</text><text x="589" y="100" text-anchor="middle" font-size="13" fill="#676762">stories</text>
+            <path d="M112 85H140V36H168M140 85V134H168M330 36H360V85H388M330 134H360V85M490 85H538" fill="none" stroke="#111110" stroke-width="1.5" marker-end="url(#a)"/>
+          </g>
+        </svg>
+        <figcaption>Both searches run over one PostgreSQL database; only the ranks are merged.</figcaption>
+      </figure>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Story</th><th class="num">Vector rank</th><th class="num">Text rank</th><th class="num">RRF score</th></tr></thead>
+          <tbody>
+            <tr class="win"><td>Marketplace moves PostgreSQL to a managed service with a staged cutover</td><td class="num">3</td><td class="num">1</td><td class="num">0.0323</td></tr>
+            <tr><td>Fashion retailer moves product media to object storage</td><td class="num">2</td><td class="num">4</td><td class="num">0.0318</td></tr>
+            <tr><td>Retailer splits a monolith into containers</td><td class="num">1</td><td class="num">6</td><td class="num">0.0315</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ill">Illustrative: story titles and ranks are examples, scored with k = 60. The arithmetic is real: 1/63 + 1/61 = 0.0323.</p>
+      <p>Vector search alone would have put the container story first. The PostgreSQL story wins because it ranks well in <i>both</i> lists, and it's the one that addresses the risky part of this brief.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">03</span>From story to decision</h2>
+    <div class="body">
+      <p>The top stories go to four specialist agents, each with one job:</p>
+      <ol class="flow">
+        <li><span class="i">1</span><span><b>Researcher.</b> Pulls the relevant stories with the hybrid search above.</span></li>
+        <li><span class="i">2</span><span><b>Solutions architect.</b> Turns the requirements into a provider-neutral architecture.</span></li>
+        <li><span class="i">3</span><span><b>Migration strategist.</b> Orders the dependencies, stages and cutover.</span></li>
+        <li><span class="i">4</span><span><b>FinOps advisor.</b> Points out cost levers for the chosen services.</span></li>
+      </ol>
+      <p class="callout"><b>The decision this brief gets:</b> validate database compatibility, plan a staged cutover, and test rollback before moving production traffic.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">04</span>One plan, three clouds</h2>
+    <div class="body">
+      <p>The agents write the plan once, without naming a provider. A renderer then maps it to native services and draws the diagram for each cloud.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Need</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead>
+          <tbody>
+            <tr><td><b>Route traffic</b></td><td>Application Load Balancer</td><td>Application Gateway</td><td>Cloud Load Balancing</td></tr>
+            <tr><td><b>Run the API</b></td><td>Amazon ECS</td><td>Azure Container Apps</td><td>Cloud Run</td></tr>
+            <tr><td><b>PostgreSQL</b></td><td>Amazon RDS</td><td>Azure Database for PostgreSQL</td><td>Cloud SQL</td></tr>
+            <tr><td><b>Product images</b></td><td>Amazon S3</td><td>Azure Blob Storage</td><td>Cloud Storage</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ill">Capability-level equivalents. The services are not identical; check features, regions and pricing before choosing.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">05</span>What I built, and one trade-off</h2>
+    <div class="body">
+      <p>I built the hybrid search on PostgreSQL and pgvector, and connected it to the four specialist agents. The agents produce the provider-neutral specification that the renderer turns into AWS, Azure and Google Cloud diagrams.</p>
+      <p class="box"><b>Trade-off: merge by rank, not by score.</b> Cosine similarity and text-search scores live on different scales, so adding them directly would need constant re-tuning. Merging by rank avoids that. The cost is that a story one search is extremely confident about gets no extra credit for that confidence.</p>
+    </div>
+  </section>
+
+  <nav class="next-proj" aria-label="More work"><a href="/#work">← All work</a><a href="/share-of-ai-search/">Next: Share of AI Search →</a></nav>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Christopher C</span><a href="/">christopher-c.me</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Math Tutor — Christopher C</title>
+<meta name="description" content="A tutoring agent that solves step by step, catches its own mistake, corrects it, and sends the explanation to a person for review.">
+<link rel="canonical" href="https://christopher-c.me/math-tutor/">
+<meta property="og:image" content="https://christopher-c.me/og.png">
+<meta name="theme-color" content="#f5f5f2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="/" aria-label="Christopher C, home">CC</a>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="/#work">← All work</a></p>
+  <section class="p-hero">
+    <div>
+      <p class="label">Walkthrough · AI Math Tutor</p>
+      <h1>Can a tutor catch its own mistake?</h1>
+    </div>
+    <div>
+      <p class="sum">A confident wrong answer is the worst thing a tutor can give. This agent checks each step, sends faulty ones back, and has a person approve the explanation before a student sees it.</p>
+      <dl><dt>My part</dt><dd>The MCP reasoning workflow, error check and review step</dd><dt>Stack</dt><dd>MCP, structured reasoning, human review</dd></dl>
+    </div>
+  </section>
+
+  <p class="ill" style="margin-top:20px">An example run, written to show how the loop works.</p>
+
+  <section class="cs">
+    <h2><span class="n">01</span>The problem</h2>
+    <div class="body"><p class="box ink quote"><span class="math">Solve 3(x − 4) = 2x + 5</span></p></div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">02</span>First attempt</h2>
+    <div class="body">
+      <div class="tbl"><table>
+        <thead><tr><th>Step</th><th>Working</th></tr></thead>
+        <tbody>
+          <tr class="win"><td><b>1</b></td><td class="math">3x − 4 = 2x + 5</td></tr>
+          <tr><td><b>2</b></td><td class="math">x − 4 = 5</td></tr>
+          <tr><td><b>3</b></td><td class="math">x = 9</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">03</span>The check</h2>
+    <div class="body">
+      <p>Before anything reaches the student, the answer is substituted back into the original equation.</p>
+      <div class="box"><p class="math">Left: 3(9 − 4) = <b>15</b> &nbsp;&nbsp; Right: 2(9) + 5 = <b>23</b></p></div>
+      <p class="callout"><b>Flagged at step 1.</b> The sides don't match, so a step is wrong. Step 1 multiplied x by 3 but left −4 alone; it should be −12.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">04</span>Corrected</h2>
+    <div class="body">
+      <div class="tbl"><table>
+        <thead><tr><th>Step</th><th>Working</th></tr></thead>
+        <tbody>
+          <tr><td><b>1</b></td><td class="math">3x − 12 = 2x + 5</td></tr>
+          <tr><td><b>2</b></td><td class="math">x − 12 = 5</td></tr>
+          <tr><td><b>3</b></td><td class="math">x = 17</td></tr>
+          <tr><td><b>Check</b></td><td class="math">3(17 − 4) = 39 &nbsp;and&nbsp; 2(17) + 5 = 39 ✓</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">05</span>Human review</h2>
+    <div class="body">
+      <p class="box">A reviewer reads the explanation, approves it, and adds a note for the student: <b>“Multiply every term inside the brackets, including the −4.”</b></p>
+      <p>Only then is the explanation accepted. The review step is what makes the tutor safe to put in front of a student.</p>
+    </div>
+  </section>
+
+  <section class="cs">
+    <h2><span class="n">06</span>What I built</h2>
+    <div class="body">
+      <p>I used MCP for the reasoning workflow, so solving, checking and correcting are separate, inspectable steps. Automated error detection sends faulty steps back for correction, and human validation sits at the end before an explanation is accepted.</p>
+    </div>
+  </section>
+
+  <nav class="next-proj" aria-label="More work"><a href="/share-of-ai-search/">← Share of AI Search</a><a href="/nimbus/">Next: Nimbus AI →</a></nav>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Christopher C</span><a href="/">christopher-c.me</a></div></footer>
+</body>
+</html>
